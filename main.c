@@ -11,14 +11,20 @@
 int main(void)
 {
     C2DGL_TextureId player;
+    C2DGL_TextureId player2;
 
     C2DGL.config->enableDebug();
     C2DGL.config->init();
     if (!C2DGL.window->create(1920, 1080, "NULL", 0)) {
         return EXIT_FAILURE;
     }
-    player = C2DGL.render->registerTexture("pikachu.png", 1, 2, C2DGL_TRANSFORM(
+    player = C2DGL.render->registerTexture("pikachu.png", 3, 4, C2DGL_TRANSFORM(
         .position = (Vector2){0.f, 0.f},
+        .scale    = (Vector2){1.0f, 1.0f},
+        .origin   = (Vector2){0.f, 0.f}
+    ));
+    player2 = C2DGL.render->registerTexture("pikachu.png", 4, 4, C2DGL_TRANSFORM(
+        .position = (Vector2){1000.f, 1000.f},
         .scale    = (Vector2){1.0f, 1.0f},
         .origin   = (Vector2){0.f, 0.f}
     ));

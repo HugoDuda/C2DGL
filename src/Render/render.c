@@ -199,6 +199,26 @@ static inline C2DGL_Bool c2dgl_isPathValid(
     return C2DGL_True;
 }
 
+static void c2dgl_sortTexture(void)
+{
+    c2dgl_texture *tmp = NULL;
+
+    for (size_t i = 2; i <= texturePool.size; ++i) {
+        if (texturePool.textures[i]->layer > texturePool.textures[i - 1]->layer) {
+            tmp = texturePool.textures[i];
+            texturePool.textures[i] = texturePool.textures[i - 1];
+            texturePool.textures[i - 1] = tmp;
+        }
+        if (texturePool.textures[i]->layer == texturePool.textures[i - 1]->layer) {
+            if (texturePool.textures[i]->order_in_layer > texturePool.textures[i - 1]->order_in_layer) {
+                tmp = texturePool.textures[i];
+                texturePool.textures[i] = texturePool.textures[i - 1];
+                texturePool.textures[i - 1] = tmp;
+            }
+        }
+    }
+}
+
 #if defined(__GNUC__)
     __attribute__((warn_unused_result, access(read_only, 1)))
 #endif
@@ -238,6 +258,9 @@ C2DGL_TextureId c2dgl_registerTexture(
     if (c2dgl_initTexture(texture->textureId, transform) == C2DGL_False) {
         return 0;
     }
+    texturePool.textures[texture->textureId]->layer = layer;
+    texturePool.textures[texture->textureId]->order_in_layer = orderInLayer;
+    c2dgl_sortTexture();
     return texture->textureId;
 }
 

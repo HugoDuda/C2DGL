@@ -43,6 +43,8 @@
         C2DGL_Bool       placeholder;
         GLuint           tex;
         GLuint           program;
+        uint64_t         layer;
+        uint64_t         order_in_layer;
     } c2dgl_texture;
 
     typedef struct
